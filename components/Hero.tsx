@@ -1,148 +1,46 @@
 'use client';
 
-import {
-  ArrowRight,
-  BarChart3,
-  Globe2,
-  Heart,
-  Megaphone,
-  Search,
-  Share2,
-  TrendingUp,
-} from 'lucide-react';
-import { useEffect, useRef } from 'react';
-import { useMagnetic } from '@/hooks/useMagnetic';
-import HeroTicker from './HeroTicker';
+import { ArrowRight, ArrowUpRight, BarChart3, Check, Megaphone, Search, Target } from 'lucide-react';
+
+import AnimatedContent from './AnimatedContent';
 
 export default function Hero() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const primaryButtonRef = useRef<HTMLButtonElement>(null);
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  useMagnetic(primaryButtonRef);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const badges = Array.from(stage.querySelectorAll<HTMLElement>('[data-depth]'));
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let frame = 0;
-    let bounds = stage.getBoundingClientRect();
-
-    const animate = () => {
-      currentX += (targetX - currentX) * .075;
-      currentY += (targetY - currentY) * .075;
-      badges.forEach(badge => {
-        const depth = Number(badge.dataset.depth || 0);
-        badge.style.setProperty('--parallax-x', `${currentX * depth}px`);
-        badge.style.setProperty('--parallax-y', `${currentY * depth}px`);
-      });
-      if (Math.abs(targetX - currentX) > .002 || Math.abs(targetY - currentY) > .002) frame = requestAnimationFrame(animate);
-      else frame = 0;
-    };
-    const queue = () => { if (!frame) frame = requestAnimationFrame(animate); };
-    const enter = () => { bounds = stage.getBoundingClientRect(); };
-    const move = (event: PointerEvent) => {
-      targetX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
-      targetY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
-      queue();
-    };
-    const leave = () => { targetX = 0; targetY = 0; queue(); };
-
-    stage.addEventListener('pointerenter', enter);
-    stage.addEventListener('pointermove', move, { passive: true });
-    stage.addEventListener('pointerleave', leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      stage.removeEventListener('pointerenter', enter);
-      stage.removeEventListener('pointermove', move);
-      stage.removeEventListener('pointerleave', leave);
-    };
-  }, []);
 
   return (
-    <section id="home" className="hero-photo relative isolate flex h-[100svh] min-h-[600px] overflow-hidden px-4 pb-20 pt-24 sm:px-5">
-      <div className="hero-ambient absolute inset-0" aria-hidden="true" />
-
-      <div ref={stageRef} className="hero-stage relative mx-auto flex min-h-0 w-full max-w-[1240px] flex-1 items-center justify-center overflow-hidden rounded-[28px] px-5 py-6 md:px-10 md:py-8 lg:px-14">
-        <div className="hero-object hero-object-search" data-depth="5" aria-hidden="true">
-          <div className="hero-object-card">
-            <span className="hero-object-icon"><Search size={24} /></span>
-            <span>Be discovered</span>
+    <section id="home" className="agency-hero px-4 sm:px-5">
+      <div className="agency-hero-grid mx-auto max-w-[1240px]">
+        <AnimatedContent className="agency-hero-copy" trigger="mount" distance={26} stagger={.08}>
+          <p className="section-label flex items-center gap-3"><span className="hero-label-line" /> Independent digital marketing agency</p>
+          <h1>Reach further.<br /><em>Grow stronger.</em></h1>
+          <p className="agency-hero-description">Make your brand impossible to ignore. We bring strategy, creative content and performance marketing together to help your business reach the right people.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button onClick={() => go('contact')} className="premium-button inline-flex items-center gap-3 rounded-full px-6 py-4 font-semibold">Grow Your Business <ArrowUpRight size={19} /></button>
+            <button onClick={() => go('services')} className="secondary-button inline-flex items-center gap-3 rounded-full px-6 py-4 font-semibold">Explore Services <ArrowRight size={18} /></button>
+          </div>
+          <div className="hero-specialties">
+            <span><Check size={15} /> Strategy-led</span><span><Check size={15} /> Creative-first</span><span><Check size={15} /> Results-focused</span>
+          </div>
+        </AnimatedContent>
+        <div className="agency-hero-art" aria-label="Illustration of a connected digital marketing strategy">
+          <div className="art-top"><span>THE Q-BOLD APPROACH</span><ArrowUpRight size={24} /></div>
+          <div className="art-heading">Good ideas.<br /><em>Greater impact.</em></div>
+          <div className="art-chart" aria-hidden="true">
+            <svg viewBox="0 0 400 165" role="presentation">
+              <path d="M0 40H400 M0 80H400 M0 120H400 M0 160H400" stroke="#ffffff" strokeOpacity=".13" strokeDasharray="5 5" />
+              <defs><linearGradient id="heroChart" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#f3a2bc" stopOpacity=".38"/><stop offset="1" stopColor="#f3a2bc" stopOpacity="0"/></linearGradient></defs>
+              <path d="M0 146 C40 140 55 120 92 126 S148 82 181 91 S238 55 272 64 S340 17 400 9 V165 H0Z" fill="url(#heroChart)" />
+              <path d="M0 146 C40 140 55 120 92 126 S148 82 181 91 S238 55 272 64 S340 17 400 9" fill="none" stroke="#f3a2bc" strokeWidth="4" strokeLinecap="round" />
+            </svg>
+            <div className="art-chart-label"><BarChart3 size={19} /> Built for growth</div>
+          </div>
+          <div className="art-channels">
+            <div><Search size={19} /><span>Discover</span></div>
+            <div><Megaphone size={19} /><span>Engage</span></div>
+            <div><Target size={19} /><span>Convert</span></div>
           </div>
         </div>
-
-        <div className="hero-object hero-object-campaign" data-depth="10" aria-hidden="true">
-          <div className="hero-object-card">
-            <Megaphone size={35} />
-            <span>Campaign</span>
-          </div>
-        </div>
-
-        <div className="hero-object hero-object-reach" data-depth="8" aria-hidden="true">
-          <div className="hero-object-card">
-            <Globe2 size={39} />
-            <span>Reach</span>
-          </div>
-        </div>
-
-        <div className="hero-object hero-object-growth" data-depth="12" aria-hidden="true">
-          <div className="hero-object-card">
-            <TrendingUp size={38} />
-            <span>Growth</span>
-          </div>
-        </div>
-
-        <div className="hero-object hero-object-engagement" data-depth="7" aria-hidden="true">
-          <div className="hero-object-card">
-            <Heart size={31} />
-            <span>Engagement</span>
-          </div>
-        </div>
-
-        <div className="hero-object hero-object-share" data-depth="9" aria-hidden="true">
-          <div className="hero-object-card">
-            <Share2 size={30} />
-            <span>Connect</span>
-          </div>
-        </div>
-
-        <div className="hero-object hero-object-analytics" data-depth="6" aria-hidden="true">
-          <div className="hero-object-card">
-            <BarChart3 size={34} />
-            <span>Visibility</span>
-          </div>
-        </div>
-
-        <div className="hero-content relative z-10 mx-auto max-w-[690px] pb-12 text-center">
-          <p className="hero-eyebrow mx-auto mb-4 flex w-fit max-w-full items-center justify-center gap-2 whitespace-nowrap text-[clamp(.58rem,2.4vw,.875rem)] font-bold uppercase leading-normal tracking-[clamp(.06em,.3vw,.14em)] text-brand-primary">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-brand-accent-strong" />
-            Digital growth, thoughtfully made
-          </p>
-          <h1 className="hero-heading font-black">
-            <span className="hero-mask kinetic-line">
-              <span className="kinetic-word" style={{ animationDelay: '120ms' }}>Reach</span>{' '}
-              <span className="kinetic-word" style={{ animationDelay: '210ms' }}>further.</span>
-            </span>
-            <span className="hero-mask kinetic-line">
-              <em className="hero-highlight kinetic-word not-italic" style={{ animationDelay: '300ms' }}>Grow stronger.</em>
-            </span>
-          </h1>
-          <p className="hero-copy mx-auto mt-4 max-w-lg text-base leading-7 sm:text-lg">
-            Creative promotion that puts your business in front of the right audience.
-          </p>
-          <div className="hero-actions mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <button ref={primaryButtonRef} onClick={() => go('contact')} className="premium-button magnetic-button group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-accent px-6 py-3.5 font-extrabold text-brand-deep">
-              Grow Your Business <ArrowRight className="button-arrow" size={18} />
-            </button>
-            <button onClick={() => go('services')} className="secondary-button rounded-xl border border-brand-primary/20 bg-white/55 px-6 py-3.5 font-bold text-brand-primary backdrop-blur-md">
-              Explore Services
-            </button>
-          </div>
-        </div>
-        <HeroTicker />
+        <div className="agency-hero-bottom"><span>STRATEGY</span><span>BRANDING</span><span>SOCIAL MEDIA</span><span>PAID MEDIA</span><span>LEAD GENERATION</span></div>
       </div>
     </section>
   );

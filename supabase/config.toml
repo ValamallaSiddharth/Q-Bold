@@ -1,0 +1,4 @@
+project_id = "qbold-local"
+
+[db]
+major_version = 17

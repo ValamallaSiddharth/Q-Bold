@@ -1,20 +1,21 @@
 import Image from 'next/image';
 
 type LogoProps = {
-  light?: boolean;
   className?: string;
 };
 
 export default function Logo({ className = '' }: LogoProps) {
   return (
-    <span className={`inline-flex items-center ${className}`}>
+    <span
+      className={`inline-flex h-10 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full ${className}`}
+    >
       <Image
-        src="/grotera-mark.png"
+        src="/qbold-bird-logo.webp"
         alt=""
-        aria-hidden="true"
-        width={48}
-        height={48}
-        className="h-11 w-11 object-contain drop-shadow-[0_5px_12px_rgba(242,169,59,0.2)] sm:h-12 sm:w-12"
+        width={56}
+        height={56}
+        priority
+        className="h-10 w-10 max-w-none shrink-0 object-cover object-center"
       />
     </span>
   );

@@ -37,3 +37,12 @@ next-env.d.ts
 /outputs/
 /work/
 *.tsbuildinfo
+
+.dev.vars*
+
+/.qbold/
+/supabase/.temp/
+.env.supabase
+
+.vercel
+.env*

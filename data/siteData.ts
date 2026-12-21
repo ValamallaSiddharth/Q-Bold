@@ -1,12 +1,12 @@
 import{BarChart3,Lightbulb,Megaphone,Palette,Search,Share2,Target,TrendingUp}from'lucide-react';
 export const strengths=[{name:'Strategy',text:'Clear direction shaped around your business.',icon:Target},{name:'Creativity',text:'Distinct ideas that make your brand memorable.',icon:Lightbulb},{name:'Visibility',text:'Relevant promotion across the right channels.',icon:Search},{name:'Growth',text:'Marketing connected to meaningful progress.',icon:TrendingUp}];
 export const services=[
-{title:'Organic Marketing',iconColor:'#15803D',iconBackground:'#DCFCE7',text:'Build lasting visibility and trust through valuable content and community engagement.',icon:TrendingUp},
-{title:'Social Media Marketing',iconColor:'#BE185D',iconBackground:'#FCE7F3',text:'Build visibility and engagement where your audience spends time.',icon:Share2},
-{title:'Digital Marketing',iconColor:'#C2410C',iconBackground:'#FFEDD5',text:'Focused digital strategies designed around your business goals.',icon:Megaphone},
-{title:'Paid Advertising',iconColor:'#1D4ED8',iconBackground:'#DBEAFE',text:'Data-informed campaigns across Google, Meta, and relevant channels.',icon:BarChart3},
-{title:'Branding',iconColor:'#7C3AED',iconBackground:'#EDE9FE',text:'Create a consistent identity people recognize and remember.',icon:Palette},
-{title:'Lead Generation',iconColor:'#0F766E',iconBackground:'#CCFBF1',text:'Campaigns that turn relevant attention into qualified enquiries.',icon:Target}];
+{title:'Organic Marketing',text:'Build lasting visibility and trust through valuable content and community engagement.',icon:TrendingUp},
+{title:'Social Media Marketing',text:'Build visibility and engagement where your audience spends time.',icon:Share2},
+{title:'Digital Marketing',text:'Focused digital strategies designed around your business goals.',icon:Megaphone},
+{title:'Paid Advertising',text:'Data-informed campaigns across Google, Meta, and relevant channels.',icon:BarChart3},
+{title:'Branding',text:'Create a consistent identity people recognize and remember.',icon:Palette},
+{title:'Lead Generation',text:'Campaigns that turn relevant attention into qualified enquiries.',icon:Target}];
 export const reasons=[{title:'Growth-Focused Strategy',text:'Every decision starts with the business outcome.',icon:TrendingUp},{title:'Creative Thinking',text:'Sharp ideas built to stand out without chasing noise.',icon:Lightbulb},{title:'Data-Informed Decisions',text:'Real performance signals guide smarter next steps.',icon:BarChart3},{title:'Multi-Channel Promotion',text:'A connected presence across the channels that matter.',icon:Share2}];
 export const projects=[
 {name:'Social Momentum',industry:'E-commerce',category:'Organic Growth',description:'A social-first content system that turned product storytelling into sustained community growth.',visual:'social' as const,metrics:[{value:'+185%',label:'Organic engagement'},{value:'45k',label:'New followers'},{value:'60 days',label:'Growth period'}],services:['Social strategy','Creative direction','Content planning']},

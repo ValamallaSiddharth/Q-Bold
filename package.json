@@ -9,16 +9,29 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "vinext start",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .vinext --ignore-pattern .wrangler"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .vinext --ignore-pattern .wrangler",
+    "test": "node scripts/test-demo-auth.mjs && node scripts/test-local-store.mjs",
+    "typecheck": "tsc --noEmit",
+    "admin:create": "node scripts/create-admin.mjs",
+    "db:migrate-local": "node scripts/migrate-local-db.mjs",
+    "db:migrate-supabase": "node scripts/migrate-to-supabase.mjs",
+    "supabase:link": "node scripts/supabase-link.mjs",
+    "supabase:push": "supabase db push",
+    "supabase:start": "supabase start"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
+    "@supabase/supabase-js": "^2.89.0",
     "lucide-react": "^1.34.0",
-    "next": "16.2.6",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "motion": "^15.0.2",
+    "next": "16.5.3",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/vite-plugin": "^1.72.3",
     "@cloudflare/workers-types": "4.20260515.1",
     "@openai/sites-vite-plugin": "^0.1.0 || ^0.2.0",
     "@tailwindcss/postcss": "4.2.1",
@@ -26,15 +39,19 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
-    "@vitejs/plugin-rsc": "0.5.26",
+    "@vitejs/plugin-rsc": "0.5.41",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.2.6",
-    "react-server-dom-webpack": "19.2.6",
+    "eslint-config-next": "16.5.3",
+    "react-server-dom-webpack": "^19.3.1",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
-    "vinext": "1.0.0-beta.3",
-    "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "vinext": "^1.4.9",
+    "vite": "^8.4.4",
+    "wrangler": "4.176.0"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "fflate": "^0.8.2",
+    "rolldown": "1.5.0"
+  }
 }

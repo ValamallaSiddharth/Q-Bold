@@ -1,5 +1,64 @@
 'use client';
-import{useEffect,useRef}from'react';
-const HOT='a,button,[role="button"],input,select,textarea';
-/* Additive ring that trails the real cursor. Never hides the native cursor, so affordance and a11y are untouched. Fine-pointer only. */
-export default function Cursor(){const ref=useRef<HTMLDivElement>(null);useEffect(()=>{const el=ref.current;if(!el)return;if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,scale=1,cs=1,raf=0;const move=(e:PointerEvent)=>{x=e.clientX;y=e.clientY;el.classList.add('cursor-on');const t=e.target as HTMLElement|null;const view=t?.closest?.('[data-cursor="view"]');const hot=view||t?.closest?.(HOT);el.classList.toggle('cursor-hot',!!hot);el.classList.toggle('cursor-view',!!view);scale=view?2.6:hot?1.65:1};const out=()=>el.classList.remove('cursor-on');const loop=()=>{cx+=(x-cx)*.18;cy+=(y-cy)*.18;cs+=(scale-cs)*.14;el.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${cs})`;raf=requestAnimationFrame(loop)};addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerleave',out);raf=requestAnimationFrame(loop);return()=>{removeEventListener('pointermove',move);document.removeEventListener('pointerleave',out);cancelAnimationFrame(raf)}},[]);return <div ref={ref} aria-hidden="true" className="cursor-ring"><span className="cursor-label">VIEW</span></div>}
+
+import { useEffect, useRef } from 'react';
+
+const INTERACTIVE = 'a,button,[role="button"],input,select,textarea';
+
+/* Trailing outer ring cursor. Never hides the native system cursor. Fine-pointer only. */
+export default function Cursor() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+    let x = innerWidth / 2;
+    let y = innerHeight / 2;
+    let cx = x;
+    let cy = y;
+    let raf = 0;
+
+    const move = (e: PointerEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      el.classList.add('cursor-on');
+      const target = e.target as HTMLElement | null;
+      const hot = !!target?.closest?.(INTERACTIVE);
+      el.classList.toggle('cursor-hot', hot);
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+
+    const leave = () => {
+      el.classList.remove('cursor-on', 'cursor-hot');
+    };
+
+    const loop = () => {
+      cx += (x - cx) * 0.3;
+      cy += (y - cy) * 0.3;
+      el.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      if (Math.abs(x - cx) > 0.1 || Math.abs(y - cy) > 0.1) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        cx = x;
+        cy = y;
+        el.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+        raf = 0;
+      }
+    };
+
+    addEventListener('pointermove', move, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leave);
+    return () => {
+      removeEventListener('pointermove', move);
+      document.documentElement.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} aria-hidden="true" className="cursor-ring">
+      <span className="cursor-ring-inner" />
+    </div>
+  );
+}
